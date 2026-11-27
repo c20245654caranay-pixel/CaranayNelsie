@@ -4,11 +4,15 @@
             Contact Me
         </h2>
 
-        <p class="mt-4 text-gray-600 dark:text-gray-300 text-center">
+        <p class="mt-4 text-center text-gray-600 dark:text-gray-300">
             Feel free to contact me for projects and collaborations.
         </p>
 
-        <form class="mt-8 mx-auto max-w-xl space-y-5">
+        <form
+            action="/api/contact"
+            method="POST"
+            class="mx-auto mt-8 max-w-xl space-y-5"
+        >
             <div>
                 <label for="contact-name" class="block text-left font-medium text-slate-700 dark:text-slate-200">
                     Name
@@ -18,6 +22,8 @@
                     name="name"
                     type="text"
                     autocomplete="name"
+                    required
+                    maxlength="100"
                     class="mt-2 w-full rounded-lg border border-purple-200 bg-white px-4 py-3 text-slate-900 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-300 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                 />
             </div>
@@ -31,6 +37,7 @@
                     name="email"
                     type="email"
                     autocomplete="email"
+                    required
                     class="mt-2 w-full rounded-lg border border-purple-200 bg-white px-4 py-3 text-slate-900 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-300 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                 />
             </div>
@@ -43,16 +50,49 @@
                     id="contact-message"
                     name="message"
                     rows="5"
+                    required
+                    maxlength="2000"
                     class="mt-2 w-full resize-y rounded-lg border border-purple-200 bg-white px-4 py-3 text-slate-900 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-300 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                 ></textarea>
             </div>
+
+            <div class="honeypot" aria-hidden="true">
+                <label for="contact-website">Leave this field empty</label>
+                <input
+                    id="contact-website"
+                    name="website"
+                    type="text"
+                    tabindex="-1"
+                    autocomplete="off"
+                />
+            </div>
+
+            <div class="text-center">
+                <button
+                    type="submit"
+                    class="mt-1 rounded-xl bg-purple-600 px-6 py-3 text-white hover:bg-purple-700"
+                >
+                    Send Message
+                </button>
+            </div>
         </form>
 
-        <div class="text-center">
+        <p class="mt-6 text-center">
             <a href="https://www.instagram.com/_nlscrny/" target="_blank" rel="noopener noreferrer"
-                class="inline-block mt-6 bg-purple-600 text-white px-6 py-3 rounded-xl hover:bg-purple-700">
-                Message Me on Instagram
+                class="text-purple-700 underline hover:text-purple-900 dark:text-purple-300 dark:hover:text-purple-100">
+                Or message me on Instagram
             </a>
-        </div>
+        </p>
     </div>
 </section>
+
+<style>
+    .honeypot {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+</style>
